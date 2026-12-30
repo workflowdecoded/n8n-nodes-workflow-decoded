@@ -10,7 +10,13 @@ The official n8n node for the [Workflow Decoded WhatsApp app](https://workflowde
 
 ## Installation
 
-The first version is on its way to npm, so n8n can't install this node yet. This section will say how as soon as it's there.
+In n8n, open **Settings → Community nodes → Install** and enter:
+
+```
+@workflowdecoded/n8n-nodes-workflow-decoded
+```
+
+The [installation guide](https://docs.n8n.io/integrations/community-nodes/installation-and-management) in the n8n documentation has more ways to install it. On n8n Cloud, you can only install community nodes that n8n has verified.
 
 ## Credentials
 

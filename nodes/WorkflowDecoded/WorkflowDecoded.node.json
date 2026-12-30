@@ -1,0 +1,19 @@
+{
+	"node": "@workflowdecoded/n8n-nodes-workflow-decoded.workflowDecoded",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Communication", "Sales"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://workflowdecoded.in/whatsapp-for-n8n.html#connect"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://workflowdecoded.in/whatsapp-for-n8n.html"
+			}
+		]
+	},
+	"alias": ["WhatsApp", "WhatsApp Business API", "WABA", "CRM"]
+}

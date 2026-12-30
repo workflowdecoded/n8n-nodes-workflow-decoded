@@ -1,0 +1,91 @@
+{
+	"name": "Answer WhatsApp messages about opening hours",
+	"nodes": [
+		{
+			"id": "b1",
+			"name": "Workflow Decoded Trigger",
+			"type": "@workflowdecoded/n8n-nodes-workflow-decoded.workflowDecodedTrigger",
+			"typeVersion": 1,
+			"position": [0, 0],
+			"parameters": {
+				"events": ["message.received"],
+				"options": {}
+			}
+		},
+		{
+			"id": "b2",
+			"name": "Asks about timings?",
+			"type": "n8n-nodes-base.if",
+			"typeVersion": 2.2,
+			"position": [260, 0],
+			"parameters": {
+				"conditions": {
+					"options": {
+						"caseSensitive": false,
+						"leftValue": "",
+						"typeValidation": "loose",
+						"version": 2
+					},
+					"conditions": [
+						{
+							"id": "c1",
+							"leftValue": "={{ $json.message.text }}",
+							"rightValue": "(timing|open|hours|kab)",
+							"operator": {
+								"type": "string",
+								"operation": "regex"
+							}
+						}
+					],
+					"combinator": "and"
+				},
+				"looseTypeValidation": true,
+				"options": {
+					"ignoreCase": true
+				}
+			}
+		},
+		{
+			"id": "b3",
+			"name": "Send the answer",
+			"type": "@workflowdecoded/n8n-nodes-workflow-decoded.workflowDecoded",
+			"typeVersion": 1,
+			"position": [540, -80],
+			"parameters": {
+				"resource": "message",
+				"operation": "sendText",
+				"phone": "={{ $json.contact.phone }}",
+				"text": "We are open Monday to Saturday, 10 am to 7 pm."
+			}
+		}
+	],
+	"connections": {
+		"Workflow Decoded Trigger": {
+			"main": [
+				[
+					{
+						"node": "Asks about timings?",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Asks about timings?": {
+			"main": [
+				[
+					{
+						"node": "Send the answer",
+						"type": "main",
+						"index": 0
+					}
+				],
+				[]
+			]
+		}
+	},
+	"settings": {
+		"executionOrder": "v1"
+	},
+	"pinData": {}
+}

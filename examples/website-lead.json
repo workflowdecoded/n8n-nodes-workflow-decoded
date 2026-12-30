@@ -1,0 +1,101 @@
+{
+	"name": "Thank website leads on WhatsApp",
+	"nodes": [
+		{
+			"id": "a1",
+			"name": "Lead form",
+			"type": "n8n-nodes-base.formTrigger",
+			"typeVersion": 2.2,
+			"position": [0, 0],
+			"parameters": {
+				"formTitle": "Get a quotation",
+				"formFields": {
+					"values": [
+						{
+							"fieldLabel": "Name",
+							"requiredField": true
+						},
+						{
+							"fieldLabel": "Phone",
+							"requiredField": true
+						},
+						{
+							"fieldLabel": "City"
+						}
+					]
+				},
+				"options": {}
+			}
+		},
+		{
+			"id": "a2",
+			"name": "Save the contact",
+			"type": "@workflowdecoded/n8n-nodes-workflow-decoded.workflowDecoded",
+			"typeVersion": 1,
+			"position": [260, 0],
+			"parameters": {
+				"resource": "contact",
+				"operation": "upsert",
+				"phone": "={{ $json.Phone }}",
+				"additionalFields": {
+					"name": "={{ $json.Name }}",
+					"city": "={{ $json.City }}",
+					"source": "Website form",
+					"tags": "website"
+				},
+				"simplify": true
+			}
+		},
+		{
+			"id": "a3",
+			"name": "Thank them on WhatsApp",
+			"type": "@workflowdecoded/n8n-nodes-workflow-decoded.workflowDecoded",
+			"typeVersion": 1,
+			"position": [520, 0],
+			"parameters": {
+				"resource": "message",
+				"operation": "sendTemplate",
+				"phone": "={{ $json.phone }}",
+				"template": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"specifyValues": "fields",
+				"templateValues": {
+					"mappingMode": "defineBelow",
+					"value": null
+				},
+				"options": {}
+			}
+		}
+	],
+	"connections": {
+		"Lead form": {
+			"main": [
+				[
+					{
+						"node": "Save the contact",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Save the contact": {
+			"main": [
+				[
+					{
+						"node": "Thank them on WhatsApp",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"settings": {
+		"executionOrder": "v1"
+	},
+	"pinData": {}
+}

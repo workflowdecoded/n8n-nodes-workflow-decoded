@@ -1,0 +1,67 @@
+{
+	"name": "@workflowdecoded/n8n-nodes-workflow-decoded",
+	"version": "1.0.0",
+	"description": "Official n8n node for the Workflow Decoded WhatsApp app: send WhatsApp templates, texts and files, save contacts, and start workflows from messages, orders and lead stages",
+	"license": "MIT",
+	"homepage": "https://workflowdecoded.in/whatsapp-for-n8n.html",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"whatsapp",
+		"whatsapp-business-api",
+		"whatsapp-cloud-api",
+		"crm",
+		"workflow-decoded"
+	],
+	"author": {
+		"name": "Workflow Decoded",
+		"email": "contact@workflowdecoded.in",
+		"url": "https://workflowdecoded.in"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/workflowdecoded/n8n-nodes-workflow-decoded.git"
+	},
+	"bugs": {
+		"url": "https://github.com/workflowdecoded/n8n-nodes-workflow-decoded/issues"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "node --test test/*.test.mjs",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist",
+		"!dist/docs",
+		"!dist/tsconfig.tsbuildinfo"
+	],
+	"publishConfig": {
+		"access": "public"
+	},
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/WorkflowDecodedApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/WorkflowDecoded/WorkflowDecoded.node.js",
+			"dist/nodes/WorkflowDecoded/WorkflowDecodedTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "*",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

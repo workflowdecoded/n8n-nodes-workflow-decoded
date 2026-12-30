@@ -1,0 +1,56 @@
+# Publishes the package to npm when a version tag such as 1.2.3 is pushed.
+#
+# n8n only accepts community nodes that GitHub Actions published with an npm provenance statement, which proves that
+# the package was built from this repository.
+#
+# How npm knows that this repository may publish:
+#   - Trusted publishing (best, no secret): on npmjs.com, open the package, then Settings > Trusted publisher >
+#     GitHub Actions, with owner "workflowdecoded", repository "n8n-nodes-workflow-decoded" and workflow "publish.yml".
+#   - Or a granular access token in the repository secret NPM_TOKEN. The very first version needs this, because a
+#     trusted publisher can only be added to a package that exists. Delete the secret afterwards.
+#
+# To release: change the version in package.json and CHANGELOG.md, push, then push a tag with the same number.
+
+name: Publish
+
+on:
+  push:
+    tags:
+      - '*.*.*'
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+
+    permissions:
+      # Lets GitHub sign the provenance statement.
+      id-token: write
+      contents: read
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 'lts/*'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: 'npm ci'
+
+      - name: Check that the tag is the version in package.json
+        run: '[ "$GITHUB_REF_NAME" = "$(node -p "require(''./package.json'').version")" ]'
+
+      - name: Build and test
+        run: |
+          npm run build
+          npm test
+
+      - name: Release
+        run: |
+          [ -n "$NPM_TOKEN" ] && npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
+          npm run release
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

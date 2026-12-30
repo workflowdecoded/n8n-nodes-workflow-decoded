@@ -166,7 +166,7 @@ test('over the limit of calls it waits and tries again', async () => {
 	assert.equal(item.json.id, 5);
 });
 
-test('a picked date goes out with the time zone of the workflow', async () => {
+test('a picked date means the time zone of the workflow, and goes out in UTC', async () => {
 	const context = n8n(
 		{
 			resource: 'contact',

@@ -53,7 +53,7 @@ The **Workflow Decoded Trigger** node starts a workflow when:
 
 There is nothing to copy between the two apps. When you publish or activate the workflow, the node adds its own webhook in Workflow Decoded, and it deletes it again when you switch the workflow off. Every call is signed, and the node ignores calls without a valid signature.
 
-If n8n runs on your own server, it needs a public address that starts with `https://`, set as [`WEBHOOK_URL`](https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/configure-webhook-urls-with-reverse-proxy).
+If n8n runs on your own server, it needs a public address that starts with `https://`, set as [`N8N_WEBHOOK_URL`](https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/configure-webhook-urls-with-reverse-proxy) (`WEBHOOK_URL` before n8n 2.30).
 
 ## Examples
 

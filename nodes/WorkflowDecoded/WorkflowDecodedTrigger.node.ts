@@ -167,9 +167,9 @@ export class WorkflowDecodedTrigger implements INodeType {
 				if (!url.startsWith('https://')) {
 					throw new NodeOperationError(
 						this.getNode(),
-						'Workflow Decoded cannot reach this n8n yet. Give it a public address that starts with https:// and set it as WEBHOOK_URL.',
+						'Workflow Decoded cannot reach this n8n yet. Give it a public address that starts with https:// and set it as N8N_WEBHOOK_URL.',
 						{
-							description: `The address is ${url} now. After you set WEBHOOK_URL, restart n8n. n8n Cloud has a public address already.`,
+							description: `The address is ${url} now. After you set N8N_WEBHOOK_URL (WEBHOOK_URL before n8n 2.30), restart n8n. n8n Cloud has a public address already.`,
 						},
 					);
 				}

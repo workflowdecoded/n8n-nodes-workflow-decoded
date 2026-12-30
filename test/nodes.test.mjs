@@ -178,7 +178,7 @@ test('a picked date goes out with the time zone of the workflow', async () => {
 	);
 	await new WorkflowDecoded().execute.call(context);
 
-	assert.equal(context.calls[0].qs.updated_since, '2026-12-25T00:00:00.000+05:30');
+	assert.equal(context.calls[0].qs.updated_since, '2026-12-24T18:30:00.000Z');
 });
 
 const secret = 'whsec_test';
@@ -302,6 +302,6 @@ test('switching a workflow on and off adds and deletes its address', async () =>
 	assert.deepEqual(staticData, {});
 	await assert.rejects(
 		create.call(n8n({ events }, reply, { url: 'http://localhost:5678/webhook/1' })),
-		/WEBHOOK_URL/,
+		/N8N_WEBHOOK_URL/,
 	);
 });

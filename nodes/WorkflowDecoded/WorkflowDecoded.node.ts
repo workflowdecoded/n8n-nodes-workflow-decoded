@@ -347,7 +347,7 @@ export class WorkflowDecoded implements INodeType {
 						if (filters.stage) qs.stage = filters.stage;
 						if (filters.tag) qs.tag = filters.tag;
 						if (filters.updatedAfter)
-							qs.updated_since = momentWithZone.call(this, filters.updatedAfter, i);
+							qs.updated_since = momentInUtc.call(this, filters.updatedAfter, i);
 						const limit = this.getNodeParameter('returnAll', i)
 							? Infinity
 							: (this.getNodeParameter('limit', i) as number);
@@ -429,9 +429,9 @@ function phoneInAddress(this: IExecuteFunctions, phone: string, i: number): stri
 }
 
 /** A picked date has no time zone. It means the one of the workflow, as everywhere in n8n. */
-function momentWithZone(this: IExecuteFunctions, value: unknown, i: number): string {
+function momentInUtc(this: IExecuteFunctions, value: unknown, i: number): string {
 	try {
-		return tryToParseDateTime(value, this.getTimezone()).toISO() as string;
+		return tryToParseDateTime(value, this.getTimezone()).toUTC().toISO() as string;
 	} catch {
 		throw new NodeOperationError(this.getNode(), "The 'Updated After' filter is not a date", {
 			itemIndex: i,
